@@ -1,0 +1,81 @@
+Linux Environment Verification Report
+
+Command:
+whoami
+
+Output:
+lohithreddy
+
+Observation:
+This command displays the username of the currently logged-in user.
+The output confirmed that I am logged into my account.
+
+----------------------------------------
+Command:
+groups
+
+Output:
+staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+Observation:
+This command displays all the groups associated with my user account.
+The output shows that my account belongs to multiple system and administrative groups, which determine the permissions and access available to my user.
+
+----------------------------------------
+
+Command:
+echo $SHELL
+
+Output:
+/bin/zsh
+
+Observation:
+This command displays the default shell currently being used.
+The output shows the shell installed for my user account.
+
+----------------------------------------
+
+Command:
+pwd
+
+Output:
+/Users/lohithreddy/Linux_Lab_Assignment/Question1
+
+Observation:
+This command prints the current working directory.
+The output confirms my current location in the file system.
+
+-----------------------------------------
+
+Command:
+ls -la
+
+Output:
+total 0
+drwxr-xr-x  3 lohithreddy  staff   96  3 Jul 14:58 .
+drwxr-xr-x  7 lohithreddy  staff  224  3 Jul 14:58 ..
+-rw-r--r--  1 lohithreddy  staff    0  3 Jul 14:58 Environment_Report.txt
+
+Observation:
+This command lists all files and directories, including hidden files.
+The output also displays file permissions, ownership, file size, and modification dates.
+
+----------------------------------------
+
+Command:
+ping -c 4 google.com
+
+Output:
+PING google.com (142.250.134.100): 56 data bytes
+64 bytes from 142.250.134.100: icmp_seq=0 ttl=115 time=44.702 ms
+64 bytes from 142.250.134.100: icmp_seq=1 ttl=115 time=44.567 ms
+64 bytes from 142.250.134.100: icmp_seq=2 ttl=115 time=42.690 ms
+64 bytes from 142.250.134.100: icmp_seq=3 ttl=115 time=46.899 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 42.690/44.715/46.899/1.491 ms
+
+Observation:
+This command checks network connectivity by sending four packets to Google's server.
+The successful replies confirm that the internet connection is working properly.

@@ -1,0 +1,108 @@
+Storage Health Assessment Report
+
+Command:
+diskutil list
+
+Output:
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *500.3 GB   disk0
+   1:             Apple_APFS_ISC Container disk1         524.3 MB   disk0s1
+   2:                 Apple_APFS Container disk3         494.4 GB   disk0s2
+   3:        Apple_APFS_Recovery Container disk2         5.4 GB     disk0s3
+
+/dev/disk3 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +494.4 GB   disk3
+                                 Physical Store disk0s2
+   1:                APFS Volume Macintosh HD            12.6 GB    disk3s1
+   2:              APFS Snapshot com.apple.os.update-... 12.6 GB    disk3s1s1
+   3:                APFS Volume Preboot                 9.0 GB     disk3s2
+   4:                APFS Volume Recovery                1.3 GB     disk3s3
+   5:                APFS Volume Data                    84.7 GB    disk3s5
+   6:                APFS Volume VM                      20.5 KB    disk3s6
+
+/dev/disk4 (disk image):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        +485.2 MB   disk4
+   1:                 Apple_APFS Container disk5         485.1 MB   disk4s1
+
+/dev/disk5 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +485.1 MB   disk5
+                                 Physical Store disk4s1
+   1:                APFS Volume Antigravity             428.1 MB   disk5s1
+
+/dev/disk6 (disk image):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        +754.3 MB   disk6
+   1:                  Apple_HFS Antigravity IDE         754.2 MB   disk6s1
+
+Observation:
+This command displays all available storage devices and partitions.
+The output provides information about the disks connected to the system.
+
+--------------------------------------------------------
+
+Command:
+df -h
+
+Output:
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   460Gi    12Gi   360Gi     4%    459k  3.8G    0%   /
+devfs            206Ki   206Ki     0Bi   100%     714     0  100%   /dev
+/dev/disk3s6     460Gi    20Ki   360Gi     1%       0  3.8G    0%   /System/Volumes/VM
+/dev/disk3s2     460Gi   8.4Gi   360Gi     3%    1.4k  3.8G    0%   /System/Volumes/Preboot
+/dev/disk3s4     460Gi   4.1Mi   360Gi     1%      66  3.8G    0%   /System/Volumes/Update
+/dev/disk1s2     500Mi   6.0Mi   481Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1     500Mi   6.0Mi   481Mi     2%      32  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3     500Mi   2.6Mi   481Mi     1%     106  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5     460Gi    79Gi   360Gi    18%    998k  3.8G    0%   /System/Volumes/Data
+map auto_home      0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk5s1     463Mi   408Mi    53Mi    89%     907  540k    0%   /Volumes/Antigravity
+/dev/disk6s1     719Mi   714Mi   5.3Mi   100%     17k  4.3G    0%   /Volumes/Antigravity IDE
+
+Observation:
+This command displays mounted file systems and their disk usage in a human-readable format.
+It helps identify available and used storage space.
+
+--------------------------------------------------------
+
+Command:
+df -i
+
+Output:
+Filesystem     512-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s1s1  965595304  24547752 755044472     4%  458725 3775222360    0%   /
+devfs                 412       412         0   100%     714          0  100%   /dev
+/dev/disk3s6    965595304        40 755044472     1%       0 3775222360    0%   /System/Volumes/VM
+/dev/disk3s2    965595304  17603208 755044472     3%    1439 3775222360    0%   /System/Volumes/Preboot
+/dev/disk3s4    965595304      8352 755044472     1%      66 3775222360    0%   /System/Volumes/Update
+/dev/disk1s2      1024000     12328    984336     2%       1    4921680    0%   /System/Volumes/xarts
+/dev/disk1s1      1024000     12224    984336     2%      32    4921680    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3      1024000      5392    984336     1%     106    4921680    0%   /System/Volumes/Hardware
+/dev/disk3s5    965595304 165531680 755044472    18%  997536 3775222360    0%   /System/Volumes/Data
+map auto_home           0         0         0   100%       0          0     -   /System/Volumes/Data/home
+/dev/disk5s1       947504    836192    107928    89%     907     539640    0%   /Volumes/Antigravity
+/dev/disk6s1      1473088   1462208     10880   100%   16657 4294950622    0%   /Volumes/Antigravity IDE
+
+Observation:
+This command displays inode utilization for mounted file systems.
+It helps determine whether the file system has sufficient inode availability.
+
+--------------------------------------------------------
+
+Storage Health Observations:
+
+The mounted file systems are functioning correctly.
+The available disk space is sufficient for normal system operations.
+The inode utilization indicates that the file system can accommodate additional files.
+
+--------------------------------------------------------
+
+Recommendations:
+
+1. Regularly remove unnecessary files to free disk space.
+2. Monitor disk usage periodically.
+3. Keep sufficient free storage for better system performance.
+4. Back up important data regularly to avoid data loss.

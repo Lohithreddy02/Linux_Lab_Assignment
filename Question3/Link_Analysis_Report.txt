@@ -1,0 +1,102 @@
+File System and Link Analysis Report
+
+Command:
+echo "Linux Lab File" > original.txt
+
+Observation:
+This command created a file named original.txt and stored sample text in it.
+
+----------------------------------------
+
+Command:
+ln original.txt hardlink.txt
+
+Observation:
+This command created a hard link to the original file.
+The hard link shares the same data and inode as the original file.
+
+----------------------------------------
+
+Command:
+ln -s original.txt softlink.txt
+
+Observation:
+This command created a symbolic link pointing to the original file.
+The symbolic link stores the file path instead of sharing the inode.
+
+----------------------------------------
+
+Command:
+ls -li
+
+Output:
+total 16
+16808519 -rw-r--r--  2 lohithreddy  staff  15  3 Jul 15:46 hardlink.txt
+16808519 -rw-r--r--  2 lohithreddy  staff  15  3 Jul 15:46 original.txt
+16808694 lrwxr-xr-x  1 lohithreddy  staff  12  3 Jul 15:46 softlink.txt -> original.txt
+
+Observation:
+This command displays inode numbers for all files.
+The original file and hard link have the same inode number, while the symbolic link has a different inode number.
+
+----------------------------------------
+
+Command:
+stat original.txt
+
+Output:
+16777232 16808519 -rw-r--r-- 2 lohithreddy staff 0 15 "Jul  3 15:46:49 2026" "Jul  3 15:46:37 2026" "Jul  3 15:46:46 2026" "Jul  3 15:46:37 2026" 4096 8 0 original.txt
+
+Observation:
+The stat command displays detailed metadata such as permissions, owner, inode number, size, and timestamps.
+
+----------------------------------------
+
+Command:
+rm original.txt
+
+Observation:
+This command deleted the original file from the file system.
+
+----------------------------------------
+
+Command:
+ls -l
+
+Output:
+total 8
+-rw-r--r--  1 lohithreddy  staff  15  3 Jul 15:46 hardlink.txt
+lrwxr-xr-x  1 lohithreddy  staff  12  3 Jul 15:46 softlink.txt -> original.txt
+
+Observation:
+The hard link still exists because it references the same file data.
+The symbolic link points to a missing target after the original file is deleted.
+
+----------------------------------------
+
+Command:
+cat hardlink.txt
+
+Output:
+Linux Lab File
+
+Observation:
+The hard link still provides access to the file contents even after deleting the original file.
+
+----------------------------------------
+
+Command:
+cat softlink.txt
+
+Output:
+cat: softlink.txt: No such file or directory
+
+
+Observation:
+The symbolic link no longer works because it points to a file that has been deleted.
+
+----------------------------------------
+
+Conclusion:
+Hard links share the same inode and remain valid after deleting the original file.
+Symbolic links store only the file path and become broken when the original file is removed.

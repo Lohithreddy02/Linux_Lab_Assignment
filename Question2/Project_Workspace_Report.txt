@@ -1,0 +1,126 @@
+Secure Project Workspace Report
+
+Command:
+mkdir ProjectWorkspace
+
+Observation:
+This command created a new directory named ProjectWorkspace.
+It will be used to store the project files securely.
+
+----------------------------------------
+
+Command:
+cd ProjectWorkspace
+
+Observation:
+This command changed the current working directory to ProjectWorkspace.
+All further operations were performed inside this workspace.
+
+----------------------------------------
+
+Command:
+mkdir Docs Source Backup
+
+Observation:
+This command created three subdirectories named Docs, Source, and Backup.
+These folders help organize project documentation, source files, and backups.
+
+----------------------------------------
+
+Command:
+touch Docs/plan.txt
+touch Source/code.txt
+touch Backup/backup.txt
+
+Observation:
+This command created sample files inside each directory.
+The files will be used as project documents and placeholders.
+
+----------------------------------------
+
+Command:
+ls -R
+
+Output:
+Backup	Docs	Source
+
+./Backup:
+backup.txt
+
+./Docs:
+plan.txt
+
+./Source:
+code.txt
+
+Observation:
+This command displays the complete directory structure recursively.
+The output confirms that all folders and files were created successfully.
+
+----------------------------------------
+
+Command:
+ls -l
+
+Output:
+total 0
+drwxr-xr-x  3 lohithreddy  staff  96  3 Jul 15:24 Backup
+drwxr-xr-x  3 lohithreddy  staff  96  3 Jul 15:24 Docs
+drwxr-xr-x  3 lohithreddy  staff  96  3 Jul 15:24 Source
+
+Observation:
+This command displays the file and directory permissions before modification.
+The output shows the default permissions assigned by the operating system.
+
+----------------------------------------
+
+Command:
+ls -ld .
+
+Output:
+drwxr-xr-x  5 lohithreddy  staff  160  3 Jul 15:23 .
+
+Observation:
+This command displays the ownership details of the current directory.
+The output shows the owner and group assigned to the workspace.
+
+----------------------------------------
+
+Command:
+umask
+
+Output:
+022
+
+Observation:
+This command displays the current umask value.
+The umask determines the default permissions for newly created files and directories.
+
+----------------------------------------
+
+Command:
+chmod -R 750 .
+
+Observation:
+This command changed the permissions of all files and directories recursively.
+The owner now has full access, the group has read and execute access, and others have no access.
+
+----------------------------------------
+
+Command:
+ls -l
+
+Output:
+total 0
+drwxr-x---  3 lohithreddy  staff  96  3 Jul 15:24 Backup
+drwxr-x---  3 lohithreddy  staff  96  3 Jul 15:24 Docs
+drwxr-x---  3 lohithreddy  staff  96  3 Jul 15:24 Source
+
+Observation:
+This command verifies the updated permissions after using chmod.
+The output confirms that the permission changes were applied successfully.
+
+----------------------------------------
+
+Explanation:
+The configured permissions help protect project data by allowing only authorized users to access or modify the files. This improves security while still allowing controlled access for group members.
